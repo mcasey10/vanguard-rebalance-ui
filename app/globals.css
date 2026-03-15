@@ -1,26 +1,841 @@
-@import "tailwindcss";
+/* app/globals.css */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f2f2f2;
+  --paper: #ffffff;
+  --border: #e0e0e0;
+  --border-dark: #767676;
+  --text: #040505;
+  --text-mid: #555555;
+  --text-muted: #767676;
+  --interactive: #1255cc;
+  --positive: #007a00;
+  --negative: #c8102e;
+  --hero-red: #c20029;
+  --hero-dark: #660026;
+  --warning: #e07000;
+  --highlight: #fff8f0;
+  --structure: #f2f2f2;
+  --nav-h: 52px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── COACH MARK PULSE ── */
+@keyframes coach-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(18, 85, 204, 0.5); }
+  50%  { box-shadow: 0 0 0 6px rgba(18, 85, 204, 0.15); }
+  100% { box-shadow: 0 0 0 0 rgba(18, 85, 204, 0.5); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Applied to both the tab (border-radius:3px) and the pill button (border-radius:100px).
+   Each element keeps its own border-radius; the animation just adds the shadow ring. */
+.coach-pulse {
+  animation: coach-pulse 2s ease-in-out infinite;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── VANGUARD NAV ── */
+/* Two-row structure: icons flush-right on top row, logo+nav on bottom row */
+.vg-top-bar {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+/* TOP ROW — utility icons flush right, 36px tall */
+.vg-top-bar-right {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  height: 36px;
+  border-bottom: 1px solid var(--border);
+  padding-right: 4px;
+}
+
+/* BOTTOM ROW — logo + Personal investors + nav links, 52px tall */
+.vg-top-bar-left {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+}
+
+.vg-logo {
+  width: 32px;
+  height: 32px;
+  background: var(--hero-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin: auto 0 auto 16px;
+}
+
+.vg-pi {
+  font-size: 13px;
+  color: var(--text-mid);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vg-top-links {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+}
+
+.vg-tl {
+  font-size: 13px;
+  padding: 0 12px;
+  cursor: pointer;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.vg-tl:hover { color: var(--negative); }
+.vg-tl-active { font-weight: 700; color: var(--text); }
+
+.vg-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  color: var(--text-mid);
+  font-size: 9px;
+  position: relative;
+  min-width: 44px;
+  height: 36px;
+}
+
+.vg-icon:hover { color: var(--interactive); }
+
+.vg-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: var(--hero-red);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── HERO BANNER ── */
+/* Two flat fills — hero-dark (#660026) base, hero-red (#c20029) diagonal wedge
+   on the right. Matches the Banner_background.svg structure from the live site.
+   NOT a gradient — clip-path polygon creates the diagonal edge. */
+.vg-hero {
+  background: var(--hero-dark);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  min-height: 82px;
+}
+
+.vg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hero-red);
+  clip-path: polygon(35% 0%, 100% 0%, 100% 100%, 55% 100%);
+  pointer-events: none;
+}
+
+.vg-hero-name {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 4px;
+}
+
+.vg-hero-total {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.vg-hero-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  text-align: right;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ── SECTION TABS ── */
+.vg-section-tabs {
+  display: flex;
+  background: var(--paper);
+  border-bottom: 2px solid var(--border);
+  padding: 0 20px;
+}
+
+.vg-st {
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-mid);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.vg-st:hover { color: var(--text); }
+
+.vg-st-active {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--negative);
+}
+
+/* ── SUB TABS ── */
+.vg-sub-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+}
+
+.vg-sub-tabs {
+  display: flex;
+}
+
+.vg-pt {
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-mid);
+  border-bottom: 2px solid transparent;
+}
+
+.vg-pt-active {
+  color: var(--interactive);
+  font-weight: 600;
+  border-bottom-color: var(--interactive);
+}
+
+/* ── PAGE HEADER ── */
+.vg-page-header {
+  padding: 12px 20px 10px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.vg-ph-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vg-ph-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: white;
+  border-color: var(--text);
+  border-radius: 100px;
+}
+
+.btn-primary:hover:not(:disabled) { background: #2a2a2a; border-color: #2a2a2a; }
+
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border-color: var(--border-dark);
+}
+
+.btn-secondary:hover:not(:disabled) { background: var(--bg); }
+
+/* Outlined pill — used for "Sell from this account" on Balances — matches prototype bal-sell-btn */
+.btn-sell {
+  background: white;
+  color: var(--interactive);
+  border: 1.5px solid var(--interactive);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.btn-sell:hover { background: #f0f5ff; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--interactive);
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ── POSITIVE / NEGATIVE ── */
+.pos { color: var(--positive); }
+.neg { color: var(--negative); }
+.dash { color: var(--text-muted); }
+
+/* ── SCREEN SCROLL ── */
+.screen-scroll {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ── SUMMARY BAR ── */
+.rec-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--text);
+  color: white;
+  margin: 0 0 0;
+}
+
+.rec-stat {
+  padding: 12px 16px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.rec-stat:last-child { border-right: none; }
+
+.rec-stat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+
+.rec-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.rec-stat-value.amber { color: #ffb347; }
+.rec-stat-value.green { color: #88ffaa; }
+
+.rec-stat-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 1px;
+}
+
+/* ── FUND TABLE ── */
+.wf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wf-table th {
+  padding: 8px 12px;
+  text-align: right;
+  font-weight: 700;
+  background: var(--structure);
+  border-bottom: 2px solid var(--border-dark);
+  white-space: nowrap;
+}
+
+.wf-table th:first-child { text-align: left; }
+
+.wf-table td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.wf-table td:first-child { text-align: left; }
+
+.wf-table tbody tr:hover { background: #fafafa; }
+
+.fund-name-cell { display: flex; flex-direction: column; gap: 2px; }
+.fund-name { font-weight: 700; font-size: 13px; }
+.fund-ticker { font-size: 11px; color: var(--text-muted); }
+
+/* ── LOT DETAILS (manual mode table) ── */
+.lot-expand-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--interactive); font-size: 11px;
+  font-family: inherit; padding: 0;
+  text-decoration: underline;
+}
+.lot-expand-btn:hover { color: var(--negative); }
+
+.lt-days {
+  display: inline-block;
+  background: #fff3cd; border: 1px solid #ffd080;
+  color: #7a4400; font-size: 9px; font-weight: 700;
+  padding: 2px 6px; border-radius: 100px; margin-left: 4px;
+}
+
+/* ── SCENARIO ANALYSIS ── */
+.ra-layout { display: flex; flex-direction: column; flex: 1; }
+
+.ra-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.ra-scenario-col {
+  flex: 1;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.ra-scenario-header {
+  padding: 12px 16px;
+  background: var(--structure);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.ra-fund-row-hdr {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px 80px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--structure);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ra-fund-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px 80px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  font-size: 13px;
+}
+
+.ra-input {
+  width: 90px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: right;
+}
+
+.ra-input:focus {
+  outline: none;
+  border-color: var(--interactive);
+}
+
+.ra-total-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px 80px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--structure);
+  border-top: 2px solid var(--border-dark);
+}
+
+.ra-tax-summary {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.ra-tax-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ra-tax-row.total {
+  font-weight: 700;
+  font-size: 13px;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.ra-tax-row.rate {
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: none;
+  padding-top: 8px;
+}
+
+/* ── ALLOCATION TABLE ── */
+.alloc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.alloc-table th {
+  padding: 6px 10px;
+  text-align: right;
+  font-weight: 700;
+  background: var(--structure);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.alloc-table th:first-child { text-align: left; }
+
+.alloc-table td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+.alloc-table td:first-child { text-align: left; }
+
+/* ── MODE TOGGLE ── */
+.mode-toggle-wrap {
+  display: flex;
+  border: 1px solid var(--border-dark);
+  border-radius: 100px;
+  overflow: hidden;
+  background: white;
+}
+
+.mode-toggle-btn {
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-mid);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mode-toggle-btn.active {
+  background: var(--text);
+  color: white;
+}
+
+/* ── WAIT & SAVE BANNER ── */
+.wts-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  background: var(--highlight);
+  border: 1px solid #e8c88a;
+  border-left: 3px solid var(--warning);
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+}
+
+.wts-banner-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.wts-banner-text { flex: 1; line-height: 1.5; color: var(--text); }
+.wts-banner-text strong { color: #3a2000; }
+.wts-banner-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+/* ── ACCOUNT NAME LINK ── */
+.acct-link {
+  color: var(--interactive);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ── REBALANCING IMPACT TILES ── */
+.rebal-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.rebal-tile {
+  padding: 10px 12px;
+  background: var(--structure);
+  border-radius: 3px;
+  text-align: center;
+}
+
+.rebal-tile-label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+.rebal-tile-value { font-size: 15px; font-weight: 700; }
+.rebal-tile-note  { font-size: 10px; margin-top: 3px; }
+
+/* ── FUND LIST HEADER STRIP (sub-context line) ── */
+.fl-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.fl-sub-tabs { display: flex; }
+
+.fl-st {
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-mid);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.fl-st:hover { color: var(--text); }
+
+.fl-st-active {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--negative);
+}
+
+/* ── FUND CARDS (card view on Fund List screen) ── */
+.fund-card {
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  margin: 12px 20px;
+  overflow: hidden;
+  background: white;
+}
+
+.fund-card-wts {
+  border-color: #e07000;
+  background: #fffdf0;
+}
+
+.fund-card-header {
+  padding: 10px 16px;
+  background: var(--structure);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fund-card-header-wts {
+  background: #fff3cd;
+  border-bottom-color: #ffd080;
+}
+
+.fund-card-name { font-weight: 700; font-size: 13px; }
+.fund-card-ticker { font-size: 11px; color: var(--text-muted); margin-left: 6px; }
+
+.fund-card-body {
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 160px;
+  gap: 12px;
+  align-items: center;
+}
+
+.fund-card-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fund-card-metric-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fund-card-metric-value {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fund-card-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fund-card-input label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fund-card-input input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1.5px solid var(--interactive);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 13px;
+  background: #f0f5ff;
+  text-align: right;
+}
+
+.fund-card-bars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 7px 16px;
+  border-top: 1px solid var(--border);
+  background: #fafaf8;
+}
+
+.fund-card-bars-wts {
+  background: #fff8e0;
+  border-top-color: #ffd080;
+  font-size: 11px;
+}
+
+
+.kebab-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  line-height: 1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kebab-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ── TAX SAVINGS CALLOUT (Confirmation) ── */
+.tax-savings-callout {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f0fff0;
+  border-radius: 3px;
+  font-size: 11px;
+  color: #1a5c1a;
+}
+.confirm-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 28px;
+  background: #f0fff0;
+  border: 2px solid var(--positive);
+  border-radius: 4px;
+  margin-bottom: 28px;
+}
+
+.confirm-check {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--positive);
+}
+
+.timeline-step {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: white;
+}
+
+.timeline-dot.done { background: var(--positive); }
+.timeline-dot.pending { background: var(--border); color: var(--text-mid); }
