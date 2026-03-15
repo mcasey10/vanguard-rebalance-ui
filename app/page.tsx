@@ -310,7 +310,7 @@ function AccountRow({
 }: {
   account: { name: string; amount: number; sellable: boolean; primary?: boolean }
   onSell: () => void
-  btnRef?: React.RefObject<HTMLButtonElement>
+  btnRef?: React.RefObject<HTMLButtonElement | null>
 }) {
   const [hovered, setHovered] = useState(false)
 
