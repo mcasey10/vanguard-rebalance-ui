@@ -185,6 +185,13 @@ function BalancesScreen({ onSell }: { onSell: () => void }) {
   const sellTabRef = useRef<HTMLDivElement | null>(null)
   const sellBtnRef = useRef<HTMLButtonElement | null>(null)
 
+  // Silent warmup — fires on Balances mount to wake the HF Space backend
+  // before the user navigates to Fund List. Errors are intentionally swallowed.
+  React.useEffect(() => {
+    const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000'
+    fetch(`${apiBase}/`, { signal: AbortSignal.timeout(30000) }).catch(() => {})
+  }, [])
+
   // Apply/remove pulse class reactively when showCoach changes
   React.useEffect(() => {
     const tab = sellTabRef.current
